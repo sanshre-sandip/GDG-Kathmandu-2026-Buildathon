@@ -50,7 +50,7 @@ The app has three main areas:
 | **Frontend** | React 19, Vite, TypeScript, Tailwind CSS, Radix UI, Framer Motion, Recharts, Lucide |
 | **3D Rendering** | `@react-three/fiber`, `@react-three/drei`, `three` |
 | **Backend** | Node.js, Express 5, nodemon |
-| **Database & ORM** | PostgreSQL (Neon compatible), Prisma |
+| **Database & ORM** | PostgreSQL (Render / Neon compatible), Prisma |
 | **AI Providers** | OpenRouter, NVIDIA NIM, Hugging Face (with demo fallback) |
 | **Messaging** | Twilio SMS / WhatsApp |
 | **Testing** | Jest, ts-jest, jest-environment-jsdom |
@@ -230,6 +230,26 @@ npm run test:coverage
 ```
 
 See [`docs/TESTING.md`](docs/TESTING.md) for the full testing setup.
+
+---
+
+## ☁️ Deployment (Render)
+
+This repository includes a `render.yaml` blueprint that provisions both the **Render PostgreSQL database** and the **web service**.
+
+1. Push the repository to GitHub.
+2. In the Render dashboard, choose **New → Blueprint** and select this repository.
+3. Render creates the Postgres database and web service automatically, wires `DATABASE_URL`, and generates `JWT_SECRET`.
+4. Optionally add AI/Twilio keys in the service's **Environment** tab.
+5. Once deployed, open the service URL — the Express server serves both the API and the built frontend.
+
+If you prefer manual setup instead of the blueprint:
+
+- **Database:** New → PostgreSQL → copy the **Internal Database URL**.
+- **Web Service:** New → Web Service, root directory `.`,
+  - Build command: `npm install && npx prisma generate && npm run build`
+  - Start command: `npx prisma db push && node server/index.cjs`
+  - Environment: `NODE_ENV=production`, `DATABASE_URL=<Internal Database URL>`, `JWT_SECRET=<random string>`
 
 ---
 

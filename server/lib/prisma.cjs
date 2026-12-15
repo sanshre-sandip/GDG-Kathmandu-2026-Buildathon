@@ -1,18 +1,12 @@
 const { PrismaClient } = require('@prisma/client');
-const { PrismaNeon } = require('@prisma/adapter-neon');
-const { neonConfig } = require('@neondatabase/serverless');
-const ws = require('ws');
-
-// Configure Neon WebSocket for serverless
-neonConfig.webSocketConstructor = ws;
+const { PrismaPg } = require('@prisma/adapter-pg');
 
 const connectionString = process.env.DATABASE_URL;
 
 let prisma;
 
 function createPrismaClient() {
-  // Prisma v7: PrismaNeon takes a Pool config object and creates Pool internally
-  const adapter = new PrismaNeon({ connectionString });
+  const adapter = new PrismaPg({ connectionString });
   return new PrismaClient({
     adapter,
     log: process.env.NODE_ENV === 'production' ? ['error'] : ['error', 'warn'],
