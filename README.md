@@ -233,6 +233,25 @@ See [`docs/TESTING.md`](docs/TESTING.md) for the full testing setup.
 
 ---
 
+## ☁️ Deployment (Vercel)
+
+The project deploys to Vercel as a Vite frontend plus an Express serverless API function (`api/[...path].js`), with `vercel.json` handling build, routing, and SPA fallback.
+
+1. Import the repository at [vercel.com/new](https://vercel.com/new).
+2. Framework preset: **Vite** (config is also supplied by `vercel.json`).
+3. Add environment variables:
+   - `DATABASE_URL` — your Render PostgreSQL **External Database URL** (with `?sslmode=require`)
+   - `JWT_SECRET` — a long random string
+   - `JWT_EXPIRES_IN=7d`
+   - Optional: AI and Twilio keys
+4. Deploy. Check `https://<your-project>.vercel.app/api/health`.
+
+**Notes:**
+- Reminder cron jobs don't run persistently in serverless mode; configure a Vercel Cron or external scheduler if needed.
+- File uploads on Vercel are stored in `/tmp` and are not persistent across invocations.
+
+---
+
 ## ☁️ Deployment (Render)
 
 This repository includes a `render.yaml` blueprint that provisions both the **Render PostgreSQL database** and the **web service**.

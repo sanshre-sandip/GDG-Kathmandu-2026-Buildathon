@@ -122,7 +122,10 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 // ─── Static Uploads ────────────────────────────
-app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
+const uploadsDir = process.env.VERCEL
+  ? '/tmp/uploads'
+  : path.join(__dirname, '../uploads');
+app.use('/uploads', express.static(uploadsDir, {
   maxAge: '7d', // Cache static uploads
   etag: true,
 }));
@@ -201,35 +204,37 @@ app.use((err, req, res, next) => {
   });
 });
 
-// ─── Graceful Shutdown ─────────────────────────
-const { startReminderCron } = require('./services/notification.service.cjs');
-startReminderCron();
-
-const server = app.listen(PORT, () => {
-  console.log(`\n  🦷 Global Smile API Server`);
-  console.log(`  ─────────────────────────`);
-  console.log(`  → Local:   http://localhost:${PORT}`);
-  console.log(`  → API:     http://localhost:${PORT}/api`);
-  console.log(`  → Health:  http://localhost:${PORT}/api/health`);
-  console.log(`  → Mode:    ${process.env.NODE_ENV || 'development'}\n`);
-});
-
-process.on('SIGTERM', () => {
-  console.log('\n  ⚡ Graceful shutdown initiated...');
-  server.close(() => {
-    console.log('  ✓ Server closed. Goodbye.\n');
-    process.exit(0);
-  });
-  setTimeout(() => process.exit(1), 10000);
-});
-
-process.on('uncaughtException', (err) => {
-  console.error('Uncaught Exception:', err.message);
-  process.exit(1);
-});
-
-process.on('unhandledRejection', (reason) => {
-  console.error('Unhandled Rejection:', reason);
-});
-
 module.exports = app;
+
+// ─── Standalone Server (local / Render / Railway) ──
+if (require.main === module) {
+  const { startReminderCron } = require('./services/notification.service.cjs');
+  startReminderCron();
+
+  const server = app.listen(PORT, () => {
+    console.log(`\n  🦷 Global Smile API Server`);
+    console.log(`  ─────────────────────────`);
+    console.log(`  → Local:   http://localhost:${PORT}`);
+    console.log(`  → API:     http://localhost:${PORT}/api`);
+    console.log(`  → Health:  http://localhost:${PORT}/api/health`);
+    console.log(`  → Mode:    ${process.env.NODE_ENV || 'development'}\n`);
+  });
+
+  process.on('SIGTERM', () => {
+    console.log('\n  ⚡ Graceful shutdown initiated...');
+    server.close(() => {
+      console.log('  ✓ Server closed. Goodbye.\n');
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(1), 10000);
+  });
+
+  process.on('uncaughtException', (err) => {
+    console.error('Uncaught Exception:', err.message);
+    process.exit(1);
+  });
+
+  process.on('unhandledRejection', (reason) => {
+    console.error('Unhandled Rejection:', reason);
+  });
+}
