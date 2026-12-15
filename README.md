@@ -235,7 +235,7 @@ See [`docs/TESTING.md`](docs/TESTING.md) for the full testing setup.
 
 ## ☁️ Deployment (Vercel)
 
-The project deploys to Vercel as a Vite frontend plus an Express serverless API function (`api/[...path].js`), with `vercel.json` handling build, routing, and SPA fallback.
+The project deploys to Vercel as a Vite frontend plus an Express serverless API function (`api/index.js`), with `vercel.json` handling build, routing, and SPA fallback.
 
 1. Import the repository at [vercel.com/new](https://vercel.com/new).
 2. Framework preset: **Vite** (config is also supplied by `vercel.json`).
