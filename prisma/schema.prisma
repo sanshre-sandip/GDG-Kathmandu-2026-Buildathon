@@ -1,4 +1,4 @@
-// Global Smile — Production Database Schema
+// NepSmile — Production Database Schema
 // Neon PostgreSQL + Prisma ORM
 
 generator client {
@@ -381,7 +381,7 @@ model TreatmentCost {
   treatment   String
   city        String
   cost        Float
-  currency    String   @default("USD")
+  currency    String   @default("NPR")
   updatedAt   DateTime @updatedAt
 
   @@unique([treatment, city])
@@ -393,7 +393,7 @@ model TravelCost {
   fromCountry     String
   flightCost      Float
   accommodationPerDay Float
-  currency        String   @default("USD")
+  currency        String   @default("NPR")
   updatedAt       DateTime @updatedAt
 
   @@unique([fromCountry])

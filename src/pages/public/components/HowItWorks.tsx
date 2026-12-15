@@ -4,11 +4,11 @@ import { Camera, BrainCircuit, LineChart, Route, CalendarCheck2 } from 'lucide-r
 import ScrollReveal from '@/components/ui/ScrollReveal';
 
 const steps = [
-  { icon: Camera, num: '01', title: 'Upload Your Smile', desc: 'Take a photo of your smile and upload it securely to our HIPAA-compliant platform.', color: 'from-primary-500 to-primary-400' },
-  { icon: BrainCircuit, num: '02', title: 'Receive AI Insights', desc: 'Our multi-model AI pipeline analyzes your dental photo and generates a comprehensive report.', color: 'from-secondary-400 to-primary-500' },
-  { icon: LineChart, num: '03', title: 'Compare Global Costs', desc: 'See treatment cost comparisons across New York, London, Sydney, and Vijayawada.', color: 'from-accent-500 to-secondary-400' },
-  { icon: Route, num: '04', title: 'Track Treatment Journey', desc: 'Monitor every milestone with our transparent trust chain dashboard and real-time updates.', color: 'from-primary-500 to-accent-500' },
-  { icon: CalendarCheck2, num: '05', title: 'Book Consultation', desc: 'Schedule a video or in-person consultation with our specialist prosthodontic team.', color: 'from-secondary-400 to-accent-500' },
+  { icon: Camera, num: '01', title: 'Upload Your Smile', desc: 'Take a photo of your smile and upload it securely to the NepSmile platform.', color: 'from-primary-500 to-primary-400' },
+  { icon: BrainCircuit, num: '02', title: 'Receive AI Insights', desc: 'Google Gemini analyzes your dental photo and generates a comprehensive clinical report.', color: 'from-secondary-400 to-primary-500' },
+  { icon: LineChart, num: '03', title: 'Compare Global Costs', desc: 'See treatment cost comparisons across Kathmandu, New Delhi, Bangkok, London and New York.', color: 'from-accent-500 to-secondary-400' },
+  { icon: Route, num: '04', title: 'Track Treatment Journey', desc: 'Monitor every milestone with the NepSmile transparent trust chain dashboard and real-time updates.', color: 'from-primary-500 to-accent-500' },
+  { icon: CalendarCheck2, num: '05', title: 'Book Consultation', desc: 'Schedule a video or in-person consultation with our Kathmandu-based prosthodontic team.', color: 'from-secondary-400 to-accent-500' },
 ];
 
 export default function HowItWorks() {

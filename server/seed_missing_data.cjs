@@ -7,8 +7,8 @@ async function seedMissingData() {
   try {
     // 1. Seed missing treatments
     const costs = [
-      ['Root Canal', 'New York', 1200], ['Root Canal', 'London', 1000], ['Root Canal', 'Sydney', 1100], ['Root Canal', 'Vijayawada', 150],
-      ['Teeth Whitening', 'New York', 800], ['Teeth Whitening', 'London', 700], ['Teeth Whitening', 'Sydney', 750], ['Teeth Whitening', 'Vijayawada', 100],
+      ['Root Canal', 'Kathmandu', 8000], ['Root Canal', 'Pokhara', 7000], ['Root Canal', 'New Delhi', 15000], ['Root Canal', 'Bangkok', 25000], ['Root Canal', 'Singapore', 45000], ['Root Canal', 'London', 70000], ['Root Canal', 'Sydney', 80000], ['Root Canal', 'New York', 90000],
+      ['Teeth Whitening', 'Kathmandu', 12000], ['Teeth Whitening', 'Pokhara', 10000], ['Teeth Whitening', 'New Delhi', 18000], ['Teeth Whitening', 'Bangkok', 35000], ['Teeth Whitening', 'Singapore', 60000], ['Teeth Whitening', 'London', 90000], ['Teeth Whitening', 'Sydney', 100000], ['Teeth Whitening', 'New York', 120000],
     ];
     
     for (const [treatment, city, cost] of costs) {
@@ -16,7 +16,7 @@ async function seedMissingData() {
             where: { treatment, city }
         });
         if (!existing) {
-            await prisma.treatmentCost.create({ data: { treatment, city, cost } });
+            await prisma.treatmentCost.create({ data: { treatment, city, cost, currency: 'NPR' } });
         }
     }
     console.log('Missing treatments seeded.');
@@ -32,11 +32,11 @@ async function seedMissingData() {
     if (existingLeadsCount === 0) {
         await prisma.lead.createMany({
             data: [
-                { name: 'John Doe', email: 'john@example.com', phone: '+1234567890', country: 'United States', treatment: 'Dental Implants', status: 'NEW', source: 'website' },
-                { name: 'Jane Smith', email: 'jane@example.com', phone: '+1987654321', country: 'United Kingdom', treatment: 'Porcelain Veneers', status: 'CONTACTED', source: 'referral' },
-                { name: 'Mike Ross', email: 'mike@example.com', phone: '+1122334455', country: 'Canada', treatment: 'Full Mouth Rehabilitation', status: 'QUALIFIED', source: 'social' },
-                { name: 'Rachel Green', email: 'rachel@example.com', phone: '+1555666777', country: 'Australia', treatment: 'Teeth Whitening', status: 'CONSULTATION', source: 'website' },
-                { name: 'Harvey Specter', email: 'harvey@example.com', phone: '+1999888777', country: 'United States', treatment: 'Crowns & Bridges', status: 'CONVERTED', source: 'referral' },
+                { name: 'Aayush Shrestha', email: 'aayush@example.com', phone: '+9779800000001', country: 'Nepal', treatment: 'Dental Implants', status: 'NEW', source: 'website' },
+                { name: 'Anjali Thapa', email: 'anjali@example.com', phone: '+9779800000002', country: 'Nepal', treatment: 'Porcelain Veneers', status: 'CONTACTED', source: 'referral' },
+                { name: 'Rohan Gurung', email: 'rohan@example.com', phone: '+9779800000003', country: 'Nepal', treatment: 'Full Mouth Rehabilitation', status: 'QUALIFIED', source: 'social' },
+                { name: 'Priya Karki', email: 'priya@example.com', phone: '+9779800000004', country: 'Nepal', treatment: 'Teeth Whitening', status: 'CONSULTATION', source: 'website' },
+                { name: 'James Wilson', email: 'james@example.com', phone: '+447700900001', country: 'United Kingdom', treatment: 'Crowns & Bridges', status: 'CONVERTED', source: 'referral' },
             ]
         });
         console.log('Mock Leads seeded.');
@@ -53,8 +53,8 @@ async function seedMissingData() {
                 const future = new Date(now); future.setDate(future.getDate() + 5);
                 await prisma.appointment.createMany({
                     data: [
-                        { patientId: patientRecord.id, doctorName: 'Dr. Ravi', type: 'Consultation', status: 'COMPLETED', scheduledAt: past, duration: 30, location: 'Clinic 1' },
-                        { patientId: patientRecord.id, doctorName: 'Dr. Emily', type: 'Procedure', status: 'SCHEDULED', scheduledAt: future, duration: 60, location: 'Clinic 2' },
+                        { patientId: patientRecord.id, doctorName: 'Dr. Bibek Adhikari', type: 'Consultation', status: 'COMPLETED', scheduledAt: past, duration: 30, location: 'NepSmile Clinic, Kathmandu' },
+                        { patientId: patientRecord.id, doctorName: 'Dr. Anisha Shrestha', type: 'Procedure', status: 'SCHEDULED', scheduledAt: future, duration: 60, location: 'NepSmile Clinic, Kathmandu' },
                     ]
                 });
                 console.log('Mock Appointments seeded.');

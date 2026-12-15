@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Global Smile Healthcare Palette
+        // NepSmile Healthcare Palette
         primary: {
           50: '#ecfeff',
           100: '#cffafe',

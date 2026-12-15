@@ -51,7 +51,7 @@ router.post('/webhook', express.urlencoded({ extended: true }), async (req, res)
 
     // Check for confirmation keywords
     if (incomingMsg.includes('yes') || incomingMsg.includes('confirm') || incomingMsg === 'y') {
-      response.message('Thank you! We have confirmed your appointment/medication. Global Smile Clinic is looking forward to seeing you. Let us know if you need any further assistance.');
+      response.message('Thank you! We have confirmed your appointment/medication. NepSmile Clinic is looking forward to seeing you. Let us know if you need any further assistance.');
       
       // Update DB if we had a specific mapping (for now we just console log)
       console.log(`  ✅ Patient ${fromNumber} confirmed!`);
@@ -60,7 +60,7 @@ router.post('/webhook', express.urlencoded({ extended: true }), async (req, res)
       console.log(`  ❌ Patient ${fromNumber} cancelled/rejected!`);
     } else {
       // Default fallback / General questions
-      response.message('Thank you for reaching out to Global Smile Clinic. We have received your message. Our dental team will review it and get back to you soon. For emergencies, please call our clinic directly.');
+      response.message('Thank you for reaching out to NepSmile Clinic. We have received your message. Our dental team will review it and get back to you soon. For emergencies, please call our clinic directly.');
       console.log(`  ℹ Logged inquiry from ${fromNumber}`);
     }
 

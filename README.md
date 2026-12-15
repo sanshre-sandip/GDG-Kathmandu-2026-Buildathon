@@ -1,14 +1,15 @@
 <div align="center">
 
-# 🦷 Global Smile
+# 🦷 NepSmile
 
-### Patient Acquisition & Transparency Platform for Prosthodontic Clinics
+### AI-Powered Dental Care & Transparency Platform for Nepal
 
-A full-stack web application that helps dental clinics manage patients, referrals, appointments, treatment transparency, and international dental tourism — with an AI-assisted smile analysis and follow-up engine.
+A full-stack web application built for the Nepali dental market — connecting patients, clinics, and referral partners with AI smile analysis powered by **Google Gemini**, transparent treatment journeys, and dental tourism cost comparisons in **NPR**.
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
@@ -19,22 +20,22 @@ A full-stack web application that helps dental clinics manage patients, referral
 
 ## 📖 Overview
 
-**Global Smile** is a multi-role clinic platform built with React, TypeScript, Express, and Prisma. It brings the entire patient journey into one place: discovering treatments, understanding costs, sharing records, booking appointments, tracking referrals, and staying engaged after treatment.
+**NepSmile** is a multi-role clinic platform built with React, TypeScript, Express, Prisma, and Google Gemini. It is localized for Nepal — prices are in **Nepalese Rupees (NPR)**, Kathmandu is the home clinic, and the tourism calculator compares Kathmandu care with major dental destinations like New Delhi, Bangkok, Singapore, London, Sydney, and New York.
 
-The app has three main areas:
+The app has three main portals:
 
-- **Patient portal** — 3D smile visualizer, treatment tourism calculator, trust & transparency roadmap, appointments, documents, and messaging.
+- **Patient portal** — 3D smile visualizer with Gemini AI analysis, Nepal dental tourism calculator, trust & transparency roadmap, appointments, documents, and messaging.
 - **Admin dashboard** — lead management, patient records, referrals, trust/certification management, communication tools, and settings.
-- **Referral portal** — dedicated views for referring dentists and specialists.
+- **Referral portal** — dedicated dashboards for referring dentists and specialists.
 
 ---
 
 ## ✨ Features
 
 - 🦷 **3D Smile Visualizer** — Interactive 3D dental model with upper/lower/full views built with `@react-three/fiber` and `three`.
-- 🌍 **Dental Tourism Calculator** — Compare treatment costs across cities and estimate travel savings.
-- 🔐 **Trust Chain** — Transparent treatment milestones, certifications, and sterilization logs.
-- 🤖 **AI Smile Analysis** — Image-based dental analysis with a provider fallback chain (OpenRouter, NVIDIA NIM, Hugging Face, and a local demo fallback).
+- 🤖 **Google Gemini AI Analysis** — Image-based dental analysis powered directly by Google Gemini (`GEMINI_API_KEY`), with optional fallback providers and a built-in demo fallback.
+- 🌍 **Nepal Dental Tourism Calculator** — Compare Kathmandu treatment costs (in NPR) with New Delhi, Bangkok, Singapore, London, Sydney, and New York — including flights and accommodation from your country.
+- 🔐 **Trust Chain** — Transparent treatment milestones, Nepal Dental Council registration, certifications, and sterilization logs.
 - 📲 **Follow-up Engine** — Medication schedules, automated follow-up rules, reminders, and notifications via Twilio SMS/WhatsApp.
 - 📅 **Appointments & Messaging** — Appointment lifecycle management and secure in-app patient/clinic messaging.
 - 🧑‍⚕️ **Referral Management** — Dentist and specialist referral flows with status tracking.
@@ -51,7 +52,7 @@ The app has three main areas:
 | **3D Rendering** | `@react-three/fiber`, `@react-three/drei`, `three` |
 | **Backend** | Node.js, Express 5, nodemon |
 | **Database & ORM** | PostgreSQL (Render / Neon compatible), Prisma |
-| **AI Providers** | OpenRouter, NVIDIA NIM, Hugging Face (with demo fallback) |
+| **AI** | Google Gemini (`gemini-2.5-flash` default), optional OpenRouter / NVIDIA NIM / Hugging Face fallback |
 | **Messaging** | Twilio SMS / WhatsApp |
 | **Testing** | Jest, ts-jest, jest-environment-jsdom |
 | **Tooling** | ESLint, TypeScript, PostCSS, Autoprefixer |
@@ -61,18 +62,20 @@ The app has three main areas:
 ## 📁 Project Structure
 
 ```text
-Global-Smile/
+NepSmile/
+├── api/
+│   └── index.js                 # Vercel serverless API entry
 ├── docs/
 │   └── TESTING.md               # Testing architecture and setup
 ├── prisma/
-│   ├── schema.prisma            # PostgreSQL database schema
+│   ├── schema.prisma            # PostgreSQL database schema (NPR defaults)
 │   └── migrations/              # Prisma migrations
 ├── public/                      # Static assets, favicon, PWA icons
 ├── server/
 │   ├── index.cjs                # Express app entry point
 │   ├── lib/prisma.cjs           # Prisma client wrapper
 │   ├── routes/                  # REST API route modules
-│   ├── services/                # AI and notification services
+│   ├── services/                # Gemini AI and notification services
 │   └── seed_missing_data.cjs    # Demo data seeding script
 ├── src/
 │   ├── components/              # Shared UI, layouts, 3D viewer
@@ -87,9 +90,11 @@ Global-Smile/
 │   ├── utils/                   # Validation helpers
 │   ├── App.tsx                  # Route definitions
 │   └── main.tsx                 # React entry point
-├── .env.example                 # Environment variable template (see below)
+├── .env.example                 # Environment variable template
 ├── jest.config.cjs
 ├── tailwind.config.js
+├── vercel.json                  # Vercel routing / build config
+├── render.yaml                  # Render blueprint (web + PostgreSQL)
 ├── vite.config.ts
 ├── tsconfig.json
 └── package.json
@@ -103,19 +108,20 @@ Global-Smile/
 
 - **Node.js** 20+
 - **npm** 10+
-- A **PostgreSQL** database (local or [Neon](https://neon.tech/))
+- A **PostgreSQL** database (Render Postgres, Neon, or local)
 
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
-cd Global-Smile
+git clone https://github.com/sanshre-sandip/GDG-Kathmandu-2026-Buildathon.git
+cd GDG-Kathmandu-2026-Buildathon
 ```
 
 ### 2. Install dependencies
 
 ```bash
 npm install
+npx prisma generate
 ```
 
 ### 3. Configure environment variables
@@ -124,7 +130,7 @@ Create a `.env` file in the project root:
 
 ```env
 # Database
-DATABASE_URL="postgresql://user:password@host:5432/global_smile?sslmode=require"
+DATABASE_URL="postgresql://user:password@host:5432/database?sslmode=require"
 
 # Server
 NODE_ENV=development
@@ -136,9 +142,13 @@ CORS_ORIGINS=http://localhost:5000
 JWT_SECRET=replace-with-a-long-random-string
 JWT_EXPIRES_IN=7d
 
-# AI providers (optional — falls back to demo mode if unset)
-AI_PROVIDER=openrouter
+# AI — Google Gemini (primary)
+AI_PROVIDER=gemini
 AI_FALLBACK_PROVIDER=demo
+GEMINI_API_KEY=your_google_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+
+# Optional fallback AI providers
 OPENROUTER_API_KEY=
 OPENROUTER_MODEL=google/gemini-2.0-flash-001
 NVIDIA_API_KEY=
@@ -154,13 +164,12 @@ TWILIO_WHATSAPP_NUMBER=
 TWILIO_STATUS_CALLBACK_URL=
 ```
 
+Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). If `GEMINI_API_KEY` is omitted, the smile analysis falls back to demo mode automatically.
+
 ### 4. Set up the database
 
 ```bash
-npx prisma generate
 npx prisma db push
-# or apply existing migrations:
-# npx prisma migrate deploy
 ```
 
 Optionally seed demo data:
@@ -168,6 +177,8 @@ Optionally seed demo data:
 ```bash
 node server/seed_missing_data.cjs
 ```
+
+Demo accounts are also created automatically on first API use if the database has no users.
 
 ### 5. Run the app
 
@@ -181,6 +192,21 @@ This starts both servers concurrently:
 - **API (Express):** http://localhost:5001
 
 Health check: `GET http://localhost:5001/api/health`
+
+---
+
+## 👥 Demo Accounts
+
+All demo accounts use the password **`demo123`** and are stored in the database:
+
+| Role | Email | Password | Dashboard |
+|---|---|---|---|
+| 🧑‍🦱 **Patient** | `patient@nepsmile.com` | `demo123` | `/patient` |
+| 🛠️ **Admin** | `admin@nepsmile.com` | `demo123` | `/admin` |
+| 🦷 **Dentist** | `dentist@nepsmile.com` | `demo123` | `/referral/dentist` |
+| 🔬 **Specialist** | `specialist@nepsmile.com` | `demo123` | `/referral/specialist` |
+
+The Login page includes one-click buttons for each demo role. You can also register a new patient account at `/register`.
 
 ---
 
@@ -209,11 +235,11 @@ All API routes are prefixed with `/api`:
 | `/api/auth` | Registration, login, profile |
 | `/api/patients` | Patient records |
 | `/api/admin` | Admin dashboard operations |
-| `/api/ai` | AI smile analysis |
+| `/api/ai` | Google Gemini smile analysis |
 | `/api/referrals` | Dentist/specialist referrals |
 | `/api/appointments` | Appointment scheduling and status |
 | `/api/files` | File uploads and documents |
-| `/api/tourism` | Treatment and travel cost data |
+| `/api/tourism` | Nepal treatment and travel cost data (NPR) |
 | `/api/notifications` | User notifications |
 | `/api/medications` | Medication schedules |
 | `/api/followups` | Automated follow-up rules and reminders |
@@ -222,7 +248,7 @@ All API routes are prefixed with `/api`:
 
 ## 🧪 Testing
 
-Global Smile uses **Jest** with `ts-jest` and `jest-environment-jsdom`.
+NepSmile uses **Jest** with `ts-jest` and `jest-environment-jsdom`.
 
 ```bash
 npm run test
@@ -240,10 +266,14 @@ The project deploys to Vercel as a Vite frontend plus an Express serverless API 
 1. Import the repository at [vercel.com/new](https://vercel.com/new).
 2. Framework preset: **Vite** (config is also supplied by `vercel.json`).
 3. Add environment variables:
-   - `DATABASE_URL` — your Render PostgreSQL **External Database URL** (with `?sslmode=require`)
+   - `DATABASE_URL` — your PostgreSQL connection string (with `?sslmode=require`)
    - `JWT_SECRET` — a long random string
    - `JWT_EXPIRES_IN=7d`
-   - Optional: AI and Twilio keys
+   - `AI_PROVIDER=gemini`
+   - `AI_FALLBACK_PROVIDER=demo`
+   - `GEMINI_API_KEY` — your Google Gemini API key
+   - `GEMINI_MODEL=gemini-2.5-flash`
+   - Optional: Twilio keys
 4. Deploy. Check `https://<your-project>.vercel.app/api/health`.
 
 **Notes:**
@@ -259,7 +289,7 @@ This repository includes a `render.yaml` blueprint that provisions both the **Re
 1. Push the repository to GitHub.
 2. In the Render dashboard, choose **New → Blueprint** and select this repository.
 3. Render creates the Postgres database and web service automatically, wires `DATABASE_URL`, and generates `JWT_SECRET`.
-4. Optionally add AI/Twilio keys in the service's **Environment** tab.
+4. Add `GEMINI_API_KEY` (and optional Twilio keys) in the service's **Environment** tab.
 5. Once deployed, open the service URL — the Express server serves both the API and the built frontend.
 
 If you prefer manual setup instead of the blueprint:
@@ -268,7 +298,7 @@ If you prefer manual setup instead of the blueprint:
 - **Web Service:** New → Web Service, root directory `.`,
   - Build command: `npm install && npx prisma generate && npm run build`
   - Start command: `npx prisma db push && node server/index.cjs`
-  - Environment: `NODE_ENV=production`, `DATABASE_URL=<Internal Database URL>`, `JWT_SECRET=<random string>`
+  - Environment: `NODE_ENV=production`, `DATABASE_URL=<Internal Database URL>`, `JWT_SECRET=<random string>`, `GEMINI_API_KEY=<key>`
 
 ---
 
@@ -283,6 +313,6 @@ If you prefer manual setup instead of the blueprint:
 
 <div align="center">
 
-**Built by [sanshre-sandip](https://github.com/sanshre-sandip)**
+**Built by [sanshre-sandip](https://github.com/sanshre-sandip)** · NepSmile · Kathmandu, Nepal 🇳🇵
 
 </div>

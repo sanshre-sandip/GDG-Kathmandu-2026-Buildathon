@@ -105,7 +105,7 @@ export default function CommunicationTest() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
-                placeholder="Hello, this is a test from Global Smile..."
+                placeholder="Hello, this is a test from NepSmile..."
                 className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none resize-none"
               />
             </div>

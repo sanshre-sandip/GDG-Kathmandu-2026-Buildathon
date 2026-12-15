@@ -11,7 +11,7 @@ function authMiddleware(req, res, next) {
     return res.status(401).json({ error: 'No token provided' });
   }
   try {
-    req.user = jwt.verify(authHeader.split(' ')[1], process.env.JWT_SECRET || 'globalsmile-secret');
+    req.user = jwt.verify(authHeader.split(' ')[1], process.env.JWT_SECRET || 'nepsmile-secret');
     next();
   } catch (error) {
     return res.status(401).json({ error: error.name === 'TokenExpiredError' ? 'Token expired' : 'Invalid token' });
@@ -41,12 +41,12 @@ async function ensureDemoUsers() {
     const count = await prisma.user.count();
     if (count > 0) return;
 
-    const hash = await bcrypt.hash('demo83', 8);
+    const hash = await bcrypt.hash('demo123', 8);
     const demoUsers = [
-      { email: 'patient@globalsmile.com', passwordHash: hash, firstName: 'Sarah', lastName: 'Johnson', role: 'PATIENT', country: 'United States' },
-      { email: 'admin@globalsmile.com', passwordHash: hash, firstName: 'Dr. Ravi', lastName: 'Kumar', role: 'ADMIN', country: 'India' },
-      { email: 'dentist@globalsmile.com', passwordHash: hash, firstName: 'Dr. Emily', lastName: 'Chen', role: 'DENTIST', country: 'Australia' },
-      { email: 'specialist@globalsmile.com', passwordHash: hash, firstName: 'Dr. Priya', lastName: 'Sharma', role: 'SPECIALIST', country: 'India' },
+      { email: 'patient@nepsmile.com', passwordHash: hash, firstName: 'Aarav', lastName: 'Shrestha', role: 'PATIENT', country: 'Nepal' },
+      { email: 'admin@nepsmile.com', passwordHash: hash, firstName: 'Dr. Bibek', lastName: 'Adhikari', role: 'ADMIN', country: 'Nepal' },
+      { email: 'dentist@nepsmile.com', passwordHash: hash, firstName: 'Dr. Emily', lastName: 'Chen', role: 'DENTIST', country: 'Australia' },
+      { email: 'specialist@nepsmile.com', passwordHash: hash, firstName: 'Dr. Anisha', lastName: 'Shrestha', role: 'SPECIALIST', country: 'Nepal' },
     ];
 
     for (const u of demoUsers) {
@@ -72,7 +72,7 @@ async function ensureDemoUsers() {
       }
       if (u.role === 'SPECIALIST') {
         await prisma.dentistProfile.create({
-          data: { userId: user.id, specialization: 'Prosthodontics', clinicName: 'Global Smile Vijayawada', yearsExperience: 18 },
+          data: { userId: user.id, specialization: 'Prosthodontics', clinicName: 'NepSmile Kathmandu', yearsExperience: 18 },
         });
       }
     }
@@ -81,35 +81,37 @@ async function ensureDemoUsers() {
     await prisma.certification.createMany({
       data: [
         { name: 'ISO 9001:2015', issuedBy: 'Bureau Veritas', category: 'Quality Management', validUntil: new Date('2027-03-15'), status: 'active' },
-        { name: 'NABH Accreditation', issuedBy: 'National Accreditation Board', category: 'Healthcare Standards', validUntil: new Date('2027-06-20'), status: 'active' },
-        { name: 'ADA Recognized', issuedBy: 'American Dental Association', category: 'Professional Standards', validUntil: new Date('2026-8-31'), status: 'active' },
+        { name: 'Nepal Dental Council Registration', issuedBy: 'Nepal Dental Council', category: 'Healthcare Standards', validUntil: new Date('2027-06-20'), status: 'active' },
+        { name: 'ADA Recognized', issuedBy: 'American Dental Association', category: 'Professional Standards', validUntil: new Date('2026-08-31'), status: 'active' },
         { name: 'Infection Control Certificate', issuedBy: 'OSAP', category: 'Sterilization', validUntil: new Date('2026-08-15'), status: 'active' },
       ],
     });
 
-    // Seed treatment costs
+    // Seed treatment costs (NPR)
     const costs = [
-      ['Dental Implants', 'New York', 5000], ['Dental Implants', 'London', 4200], ['Dental Implants', 'Sydney', 4800], ['Dental Implants', 'Vijayawada', 800],
-      ['Full Mouth Rehabilitation', 'New York', 30000], ['Full Mouth Rehabilitation', 'London', 25000], ['Full Mouth Rehabilitation', 'Sydney', 28000], ['Full Mouth Rehabilitation', 'Vijayawada', 8000],
-      ['Porcelain Veneers', 'New York', 2000], ['Porcelain Veneers', 'London', 1800], ['Porcelain Veneers', 'Sydney', 1900], ['Porcelain Veneers', 'Vijayawada', 400],
-      ['Crowns & Bridges', 'New York', 1500], ['Crowns & Bridges', 'London', 1300], ['Crowns & Bridges', 'Sydney', 1400], ['Crowns & Bridges', 'Vijayawada', 300],
-      ['All-on-4 Implants', 'New York', 25000], ['All-on-4 Implants', 'London', 22000], ['All-on-4 Implants', 'Sydney', 24000], ['All-on-4 Implants', 'Vijayawada', 6000],
-      ['Root Canal', 'New York', 800], ['Root Canal', 'London', 1000], ['Root Canal', 'Sydney', 1100], ['Root Canal', 'Vijayawada', 150],
-      ['Teeth Whitening', 'New York', 800], ['Teeth Whitening', 'London', 700], ['Teeth Whitening', 'Sydney', 750], ['Teeth Whitening', 'Vijayawada', 100],
+      ['Dental Implants', 'Kathmandu', 80000], ['Dental Implants', 'Pokhara', 75000], ['Dental Implants', 'New Delhi', 110000], ['Dental Implants', 'Bangkok', 180000], ['Dental Implants', 'Singapore', 280000], ['Dental Implants', 'London', 450000], ['Dental Implants', 'Sydney', 520000], ['Dental Implants', 'New York', 600000],
+      ['Full Mouth Rehabilitation', 'Kathmandu', 800000], ['Full Mouth Rehabilitation', 'Pokhara', 750000], ['Full Mouth Rehabilitation', 'New Delhi', 1100000], ['Full Mouth Rehabilitation', 'Bangkok', 1800000], ['Full Mouth Rehabilitation', 'Singapore', 2800000], ['Full Mouth Rehabilitation', 'London', 3800000], ['Full Mouth Rehabilitation', 'Sydney', 4200000], ['Full Mouth Rehabilitation', 'New York', 4500000],
+      ['Porcelain Veneers', 'Kathmandu', 35000], ['Porcelain Veneers', 'Pokhara', 32000], ['Porcelain Veneers', 'New Delhi', 50000], ['Porcelain Veneers', 'Bangkok', 90000], ['Porcelain Veneers', 'Singapore', 150000], ['Porcelain Veneers', 'London', 220000], ['Porcelain Veneers', 'Sydney', 250000], ['Porcelain Veneers', 'New York', 300000],
+      ['Crowns & Bridges', 'Kathmandu', 45000], ['Crowns & Bridges', 'Pokhara', 40000], ['Crowns & Bridges', 'New Delhi', 60000], ['Crowns & Bridges', 'Bangkok', 100000], ['Crowns & Bridges', 'Singapore', 160000], ['Crowns & Bridges', 'London', 240000], ['Crowns & Bridges', 'Sydney', 270000], ['Crowns & Bridges', 'New York', 320000],
+      ['All-on-4 Implants', 'Kathmandu', 650000], ['All-on-4 Implants', 'Pokhara', 600000], ['All-on-4 Implants', 'New Delhi', 800000], ['All-on-4 Implants', 'Bangkok', 1300000], ['All-on-4 Implants', 'Singapore', 2000000], ['All-on-4 Implants', 'London', 3000000], ['All-on-4 Implants', 'Sydney', 3400000], ['All-on-4 Implants', 'New York', 3800000],
+      ['Root Canal', 'Kathmandu', 8000], ['Root Canal', 'Pokhara', 7000], ['Root Canal', 'New Delhi', 15000], ['Root Canal', 'Bangkok', 25000], ['Root Canal', 'Singapore', 45000], ['Root Canal', 'London', 70000], ['Root Canal', 'Sydney', 80000], ['Root Canal', 'New York', 90000],
+      ['Teeth Whitening', 'Kathmandu', 12000], ['Teeth Whitening', 'Pokhara', 10000], ['Teeth Whitening', 'New Delhi', 18000], ['Teeth Whitening', 'Bangkok', 35000], ['Teeth Whitening', 'Singapore', 60000], ['Teeth Whitening', 'London', 90000], ['Teeth Whitening', 'Sydney', 100000], ['Teeth Whitening', 'New York', 120000],
     ];
     await prisma.treatmentCost.createMany({
-      data: costs.map(([treatment, city, cost]) => ({ treatment, city, cost })),
+      data: costs.map(([treatment, city, cost]) => ({ treatment, city, cost, currency: 'NPR' })),
     });
 
-    // Seed travel costs
+    // Seed travel costs (NPR)
     await prisma.travelCost.createMany({
       data: [
-        { fromCountry: 'United States', flightCost: 800, accommodationPerDay: 50 },
-        { fromCountry: 'United Kingdom', flightCost: 650, accommodationPerDay: 45 },
-        { fromCountry: 'Australia', flightCost: 900, accommodationPerDay: 55 },
-        { fromCountry: 'Canada', flightCost: 850, accommodationPerDay: 50 },
-        { fromCountry: 'Germany', flightCost: 600, accommodationPerDay: 40 },
-        { fromCountry: 'UAE', flightCost: 350, accommodationPerDay: 60 },
+        { fromCountry: 'India', flightCost: 18000, accommodationPerDay: 5000, currency: 'NPR' },
+        { fromCountry: 'United Arab Emirates', flightCost: 55000, accommodationPerDay: 9000, currency: 'NPR' },
+        { fromCountry: 'Australia', flightCost: 130000, accommodationPerDay: 8000, currency: 'NPR' },
+        { fromCountry: 'United Kingdom', flightCost: 110000, accommodationPerDay: 7000, currency: 'NPR' },
+        { fromCountry: 'United States', flightCost: 150000, accommodationPerDay: 8000, currency: 'NPR' },
+        { fromCountry: 'Canada', flightCost: 140000, accommodationPerDay: 7500, currency: 'NPR' },
+        { fromCountry: 'Germany', flightCost: 100000, accommodationPerDay: 6500, currency: 'NPR' },
+        { fromCountry: 'Japan', flightCost: 90000, accommodationPerDay: 7000, currency: 'NPR' },
       ],
     });
 
@@ -198,7 +200,7 @@ router.post('/register', async (req, res) => {
 
     const token = jwt.sign(
       { id: user.id, email: user.email, role: user.role },
-      process.env.JWT_SECRET || 'globalsmile-secret',
+      process.env.JWT_SECRET || 'nepsmile-secret',
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
 
@@ -245,7 +247,7 @@ router.post('/login', async (req, res) => {
 
     const token = jwt.sign(
       { id: user.id, email: user.email, role: user.role },
-      process.env.JWT_SECRET || 'globalsmile-secret',
+      process.env.JWT_SECRET || 'nepsmile-secret',
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
 

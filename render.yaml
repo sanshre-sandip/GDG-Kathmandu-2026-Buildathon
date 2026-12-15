@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: global-smile
+    name: nepsmile
     runtime: node
     plan: free
     buildCommand: npm install && npx prisma generate && npm run build
@@ -10,7 +10,7 @@ services:
         value: production
       - key: DATABASE_URL
         fromDatabase:
-          name: global-smile-db
+          name: nepsmile-db
           property: connectionString
       - key: JWT_SECRET
         generateValue: true
@@ -18,7 +18,7 @@ services:
         value: 7d
 
 databases:
-  - name: global-smile-db
+  - name: nepsmile-db
     plan: free
     databaseName: global_smile
     user: global_smile

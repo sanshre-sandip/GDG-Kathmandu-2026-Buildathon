@@ -2,9 +2,9 @@ import { motion } from 'framer-motion';
 import { Users, Globe, Activity } from 'lucide-react';
 
 const patients = [
-  { id: '1', name: 'Sarah Johnson', country: 'US', treatment: 'Full Mouth Rehab', status: 'IN_PROGRESS', progress: 65 },
-  { id: '2', name: 'James Wilson', country: 'UK', treatment: 'Dental Implants', status: 'INQUIRY', progress: 10 },
-  { id: '3', name: 'Maria Garcia', country: 'Spain', treatment: 'Porcelain Veneers', status: 'COMPLETED', progress: 100 },
+  { id: '1', name: 'Aarav Shrestha', country: 'NP', treatment: 'Full Mouth Rehab', status: 'IN_PROGRESS', progress: 65 },
+  { id: '2', name: 'Anjali Thapa', country: 'NP', treatment: 'Dental Implants', status: 'INQUIRY', progress: 10 },
+  { id: '3', name: 'James Wilson', country: 'UK', treatment: 'Porcelain Veneers', status: 'COMPLETED', progress: 100 },
 ];
 
 const statusStyles: Record<string,string> = { IN_PROGRESS: 'bg-primary-50 text-primary-600', INQUIRY: 'bg-amber-50 text-amber-600', COMPLETED: 'bg-accent-50 text-accent-600' };

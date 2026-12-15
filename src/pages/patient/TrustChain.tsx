@@ -4,9 +4,9 @@ import { Shield, CheckCircle2, Clock, Award, Stethoscope, Syringe, FileCheck } f
 const trustItems = [
   { icon: Stethoscope, title: 'Doctor Credentials', status: 'verified', details: 'BDS, MDS Prosthodontics — 15+ years experience', badge: 'ISO 9001' },
   { icon: Syringe, title: 'Sterilization Protocol', status: 'verified', details: 'Class B autoclave sterilization, daily spore testing', badge: 'CDC Compliant' },
-  { icon: Award, title: 'Clinic Accreditation', status: 'verified', details: 'NABH accredited, ADA recognized facility', badge: 'NABH' },
+  { icon: Award, title: 'Clinic Accreditation', status: 'verified', details: 'Nepal Dental Council registered, ADA recognized facility', badge: 'NDC' },
   { icon: FileCheck, title: 'Equipment Certification', status: 'verified', details: 'FDA-cleared digital scanners and CAD/CAM systems', badge: 'FDA Cleared' },
-  { icon: Shield, title: 'Patient Data Security', status: 'verified', details: 'End-to-end encryption, HIPAA compliant storage', badge: 'HIPAA' },
+  { icon: Shield, title: 'Patient Data Security', status: 'verified', details: 'End-to-end encryption with privacy-first data storage', badge: 'SECURE' },
 ];
 
 const timeline = [
@@ -14,7 +14,7 @@ const timeline = [
   { date: 'May 14, 2026', event: 'Equipment calibration completed', type: 'equipment' },
   { date: 'May 10, 2026', event: 'Monthly infection control audit passed', type: 'audit' },
   { date: 'May 01, 2026', event: 'Staff training certification renewed', type: 'training' },
-  { date: 'Apr 20, 2026', event: 'NABH re-accreditation confirmed', type: 'accreditation' },
+  { date: 'Apr 20, 2026', event: 'Nepal Dental Council re-registration confirmed', type: 'accreditation' },
 ];
 
 export default function TrustChain() {

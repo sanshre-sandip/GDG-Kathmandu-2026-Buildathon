@@ -4,11 +4,11 @@ import { BrainCircuit, PiggyBank, ShieldCheck, Network, Radar } from 'lucide-rea
 import ScrollReveal from '@/components/ui/ScrollReveal';
 
 const features = [
-  { icon: BrainCircuit, title: 'AI Smile Visualizer', desc: 'Upload a photo and receive AI-powered dental analysis with 3D visualization of findings and confidence scores.', tag: 'Sparks Curiosity', gradient: 'from-primary-500 to-secondary-400', glow: 'shadow-[0_0_30px_rgba(8,145,178,0.2)]' },
-  { icon: PiggyBank, title: 'Tourism Calculator', desc: 'Compare treatment costs across New York, London, Sydney and Vijayawada — including flights and accommodation.', tag: 'Shows Savings', gradient: 'from-secondary-400 to-accent-500', glow: 'shadow-[0_0_30px_rgba(34,211,238,0.2)]' },
-  { icon: ShieldCheck, title: 'Trust Dashboard', desc: 'Track sterilization logs, doctor credentials, ISO certifications and every treatment milestone in real-time.', tag: 'Removes Fear', gradient: 'from-accent-500 to-primary-500', glow: 'shadow-[0_0_30px_rgba(5,150,105,0.2)]' },
+  { icon: BrainCircuit, title: 'AI Smile Visualizer', desc: 'Upload a photo and receive Google Gemini-powered dental analysis with 3D visualization of findings and confidence scores.', tag: 'Sparks Curiosity', gradient: 'from-primary-500 to-secondary-400', glow: 'shadow-[0_0_30px_rgba(8,145,178,0.2)]' },
+  { icon: PiggyBank, title: 'Tourism Calculator', desc: 'Compare Kathmandu treatment costs with New Delhi, Bangkok, London and New York — including flights and accommodation.', tag: 'Shows Savings', gradient: 'from-secondary-400 to-accent-500', glow: 'shadow-[0_0_30px_rgba(34,211,238,0.2)]' },
+  { icon: ShieldCheck, title: 'Trust Dashboard', desc: 'Track sterilization logs, doctor credentials, certifications and every treatment milestone in real-time.', tag: 'Removes Fear', gradient: 'from-accent-500 to-primary-500', glow: 'shadow-[0_0_30px_rgba(5,150,105,0.2)]' },
   { icon: Network, title: 'Referral Ecosystem', desc: 'B2B collaboration between general dentists and specialists for seamless patient handoffs and case management.', tag: 'B2B Growth', gradient: 'from-primary-500 to-accent-500', glow: 'shadow-[0_0_30px_rgba(8,145,178,0.15)]' },
-  { icon: Radar, title: 'Global Care Tracking', desc: 'International patients can track their entire journey from initial inquiry to post-operative follow-up.', tag: 'Full Visibility', gradient: 'from-secondary-400 to-primary-500', glow: 'shadow-[0_0_30px_rgba(34,211,238,0.15)]' },
+  { icon: Radar, title: 'Global Care Tracking', desc: 'Patients across Nepal and abroad can track their entire journey from initial inquiry to post-operative follow-up.', tag: 'Full Visibility', gradient: 'from-secondary-400 to-primary-500', glow: 'shadow-[0_0_30px_rgba(34,211,238,0.15)]' },
 ];
 
 const container = {

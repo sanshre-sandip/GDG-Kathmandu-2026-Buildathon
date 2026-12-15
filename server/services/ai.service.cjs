@@ -14,6 +14,7 @@ Analyze ALL provided images comprehensively and provide a structured, detailed a
 IMPORTANT RULES:
 - Be specific about tooth locations using Universal Numbering System
 - Provide confidence scores based on image quality and visibility
+- The clinic is NepSmile, a prosthodontic clinic based in Kathmandu, Nepal
 - Always include disclaimers about professional consultation
 - Focus on visible clinical signs only
 - If multiple views are provided, cross-reference findings across views for higher accuracy
@@ -39,7 +40,7 @@ Return ONLY valid JSON with this exact structure (no markdown, no text before/af
       "treatment": "<treatment name>",
       "priority": "high" | "medium" | "low",
       "description": "<clinical rationale>",
-      "estimatedCostRange": "<USD range>"
+      "estimatedCostRange": "<NPR range, e.g. Rs. 80,000 - Rs. 120,000>"
     }
   ],
   "aestheticAssessment": {
@@ -87,6 +88,63 @@ function buildMessageContent(imageBase64, extraImages) {
   return content;
 }
 
+// ─── Google Gemini Analysis ────────────────────
+async function analyzeWithGemini(imageBase64, signal, extraImages) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+
+  if (!apiKey) throw new Error('GEMINI_API_KEY not configured');
+
+  const parts = [{ text: DENTAL_PROMPT }];
+  const addImage = (data) => {
+    if (data) parts.push({ inlineData: { mimeType: 'image/jpeg', data } });
+  };
+  addImage(imageBase64);
+  if (Array.isArray(extraImages)) {
+    for (const img of extraImages.slice(0, 5)) {
+      if (img.base64 && img.base64 !== imageBase64) addImage(img.base64);
+    }
+  }
+
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
+      signal,
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          temperature: 0.2,
+          topP: 0.9,
+          maxOutputTokens: 2048,
+          responseMimeType: 'application/json',
+        },
+      }),
+    }
+  );
+
+  if (!response.ok) {
+    const errBody = await response.text().catch(() => '');
+    throw new Error(`Gemini ${response.status}: ${errBody.substring(0, 200)}`);
+  }
+
+  const data = await response.json();
+  const content = (data.candidates?.[0]?.content?.parts || [])
+    .map(p => p.text || '')
+    .join('');
+
+  return {
+    raw: content,
+    model: data.modelVersion || model,
+    usage: data.usageMetadata || null,
+    estimatedCost: null,
+  };
+}
+
 // ─── OpenRouter Analysis ───────────────────────
 async function analyzeWithOpenRouter(imageBase64, signal, extraImages) {
   const apiKey = process.env.OPENROUTER_API_KEY;
@@ -99,8 +157,8 @@ async function analyzeWithOpenRouter(imageBase64, signal, extraImages) {
     headers: {
       'Authorization': `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://globalsmile.health',
-      'X-Title': 'Global Smile AI Dental Analysis',
+      'HTTP-Referer': 'https://nepsmile.health',
+      'X-Title': 'NepSmile AI Dental Analysis',
     },
     signal,
     body: JSON.stringify({
@@ -255,10 +313,10 @@ function generateDemoAnalysis() {
       { id: 'f4', issue: 'Aging Restoration', severity: 'mild', location: 'Lower left first molar', toothNumbers: [19], description: 'An existing amalgam filling showing signs of marginal deterioration that may benefit from evaluation and possible replacement with modern composite.', confidence: 72 },
     ],
     recommendations: [
-      { treatment: 'Professional Teeth Whitening', priority: 'low', description: 'In-office or take-home professional whitening can address the extrinsic discoloration and improve overall smile aesthetics by 3-5 shades.', estimatedCostRange: '$300 - $800' },
-      { treatment: 'Clear Aligner Consultation', priority: 'medium', description: 'Minor crowding could be addressed with clear aligners (e.g., Invisalign) over 3-6 months for improved alignment and oral hygiene access.', estimatedCostRange: '$2,000 - $5,000' },
-      { treatment: 'Periodontal Evaluation', priority: 'high', description: 'Early gum recession should be professionally evaluated to determine cause and prevent progression. May require scaling, root planing, or gum grafting.', estimatedCostRange: '$150 - $300' },
-      { treatment: 'Composite Restoration', priority: 'medium', description: 'Replace aging amalgam filling with tooth-colored composite restoration for improved aesthetics and seal integrity.', estimatedCostRange: '$200 - $600' },
+      { treatment: 'Professional Teeth Whitening', priority: 'low', description: 'In-office or take-home professional whitening can address the extrinsic discoloration and improve overall smile aesthetics by 3-5 shades.', estimatedCostRange: 'Rs. 8,000 - Rs. 15,000' },
+      { treatment: 'Clear Aligner Consultation', priority: 'medium', description: 'Minor crowding could be addressed with clear aligners over 3-6 months for improved alignment and oral hygiene access.', estimatedCostRange: 'Rs. 120,000 - Rs. 250,000' },
+      { treatment: 'Periodontal Evaluation', priority: 'high', description: 'Early gum recession should be professionally evaluated to determine cause and prevent progression. May require scaling, root planing, or gum grafting.', estimatedCostRange: 'Rs. 5,000 - Rs. 12,000' },
+      { treatment: 'Composite Restoration', priority: 'medium', description: 'Replace aging amalgam filling with tooth-colored composite restoration for improved aesthetics and seal integrity.', estimatedCostRange: 'Rs. 4,000 - Rs. 8,000' },
     ],
     aestheticAssessment: { symmetry: 82, colorConsistency: 68, gumHealth: 71, alignment: 75, overallAesthetics: 74 },
     summary: 'Overall dental health is good with several areas for cosmetic improvement. Minor discoloration and lower anterior crowding are primarily aesthetic concerns. The early gum recession around tooth #6 warrants priority attention to prevent progression. An aging restoration on tooth #19 should be evaluated for replacement.',
@@ -268,8 +326,8 @@ function generateDemoAnalysis() {
 // ─── Main Analysis Function ────────────────────
 async function analyzeSmile(imageBase64, extraImages) {
   const startTime = Date.now();
-  const providers = ['openrouter', 'nvidia', 'huggingface'];
-  const primaryProvider = process.env.AI_PROVIDER || 'openrouter';
+  const providers = ['gemini', 'openrouter', 'nvidia', 'huggingface'];
+  const primaryProvider = process.env.AI_PROVIDER || 'gemini';
   const fallbackProvider = process.env.AI_FALLBACK_PROVIDER || 'demo';
 
   // Build ordered provider chain: primary first, then others, then fallback
@@ -303,6 +361,9 @@ async function analyzeSmile(imageBase64, extraImages) {
 
       let result;
       switch (provider) {
+        case 'gemini':
+          result = await analyzeWithGemini(imageBase64, controller.signal, extraImages);
+          break;
         case 'openrouter':
           result = await analyzeWithOpenRouter(imageBase64, controller.signal, extraImages);
           break;

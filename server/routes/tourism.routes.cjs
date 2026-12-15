@@ -25,20 +25,22 @@ router.get('/compare', async (req, res) => {
       ? await prisma.travelCost.findUnique({ where: { fromCountry: country } })
       : null;
 
-    const travelData = travel || { flightCost: 700, accommodationPerDay: 50 };
+    const travelData = travel || { flightCost: 120000, accommodationPerDay: 7000 };
     const totalTravel = travelData.flightCost + (travelData.accommodationPerDay * days);
-    const vijCost = costs.find(c => c.city === 'Vijayawada')?.cost || 0;
-    const vijayawadaTotal = vijCost + totalTravel;
+    const kathmanduCost = costs.find(c => c.city === 'Kathmandu')?.cost || 0;
+    const kathmanduTotal = kathmanduCost + totalTravel;
 
     res.json({
       treatment,
       country: country || 'Average',
       days,
+      currency: 'NPR',
+      baseCity: 'Kathmandu',
       comparison: costs.map(c => ({
         city: c.city,
         treatmentCost: c.cost,
-        totalCost: c.city === 'Vijayawada' ? vijayawadaTotal : c.cost,
-        savings: c.city !== 'Vijayawada' ? Math.round(((c.cost - vijayawadaTotal) / c.cost) * 100) : 0,
+        totalCost: c.city === 'Kathmandu' ? kathmanduTotal : c.cost,
+        savings: c.city !== 'Kathmandu' ? Math.round(((c.cost - kathmanduTotal) / c.cost) * 100) : 0,
       })),
       travelBreakdown: {
         flight: travelData.flightCost,
@@ -67,8 +69,8 @@ router.get('/treatments', async (req, res) => {
         name,
         minCost: Math.min(...values),
         maxCost: Math.max(...values),
-        vijayawadaCost: cities['Vijayawada'] || 0,
-        savingsPercent: cities['New York'] ? Math.round(((cities['New York'] - (cities['Vijayawada'] || 0)) / cities['New York']) * 100) : 0,
+        kathmanduCost: cities['Kathmandu'] || 0,
+        savingsPercent: cities['New York'] ? Math.round(((cities['New York'] - (cities['Kathmandu'] || 0)) / cities['New York']) * 100) : 0,
       };
     });
     res.json({ treatments: summary });

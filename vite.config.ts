@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon.png', 'pwa-icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Global Smile',
-        short_name: 'GlobalSmile',
-        description: 'Advanced prosthodontic care without borders. AI smile visualization, transparent treatment journeys, and global dental tourism coordination.',
+        name: 'NepSmile',
+        short_name: 'NepSmile',
+        description: 'NepSmile — advanced prosthodontic care from Kathmandu, Nepal. AI smile visualization powered by Google Gemini, transparent treatment journeys, and dental tourism coordination.',
         theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',

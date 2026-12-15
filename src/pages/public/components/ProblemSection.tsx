@@ -4,8 +4,8 @@ import { DollarSign, Hourglass, EyeOff, Plane } from 'lucide-react';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 
 const stats = [
-  { icon: DollarSign, label: 'Average US Implant Cost', value: '$5,000+', desc: 'Per single implant', color: 'text-red-500', gradient: 'from-red-500/10 to-red-500/5' },
-  { icon: Hourglass, label: 'Average Wait Time', value: '6-12 mo', desc: 'For specialist appointment', color: 'text-amber-500', gradient: 'from-amber-500/10 to-amber-500/5' },
+  { icon: DollarSign, label: 'Implant Cost in Nepal', value: 'Rs. 80k', desc: 'A fraction of Western prices', color: 'text-red-500', gradient: 'from-red-500/10 to-red-500/5' },
+  { icon: Hourglass, label: 'Cost Abroad', value: '$5,000+', desc: 'Per single implant overseas', color: 'text-amber-500', gradient: 'from-amber-500/10 to-amber-500/5' },
   { icon: EyeOff, label: 'Patients Concerned', value: '73%', desc: 'About treatment transparency', color: 'text-orange-500', gradient: 'from-orange-500/10 to-orange-500/5' },
   { icon: Plane, label: 'Would Consider Travel', value: '62%', desc: 'For affordable quality care', color: 'text-primary-500', gradient: 'from-primary-500/10 to-primary-500/5' },
 ];
@@ -36,7 +36,7 @@ export default function ProblemSection() {
             <span className="section-label">The Problem</span>
             <h2 className="section-title">Why Patients Struggle with Dental Care</h2>
             <p className="section-subtitle mx-auto mt-4">
-              High costs, long waits, and lack of transparency keep millions from the smile they deserve.
+              High costs abroad, long waits, and lack of transparency keep many Nepali families and international patients from the smile they deserve.
             </p>
           </div>
         </ScrollReveal>

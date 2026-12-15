@@ -4,9 +4,9 @@ import { Star, MessageCircleHeart } from 'lucide-react';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 
 const testimonials = [
-  { name: 'Sarah J.', country: '🇺🇸 United States', treatment: 'Full Mouth Rehabilitation', quote: 'The AI analysis was incredibly detailed. I saved over $22,000 compared to US prices, and the trust dashboard gave me confidence throughout the entire journey.', rating: 5, savings: '$22,000', avatar: 'SJ' },
-  { name: 'James W.', country: '🇬🇧 United Kingdom', treatment: 'Dental Implants', quote: 'From the initial AI smile scan to the final fitting, every step was transparent. The 3D visualization helped me understand exactly what to expect.', rating: 5, savings: '£18,500', avatar: 'JW' },
-  { name: 'Maria G.', country: '🇪🇸 Spain', treatment: 'Porcelain Veneers', quote: 'The tourism calculator showed me I could get world-class veneers at a fraction of European costs. The results exceeded my expectations.', rating: 5, savings: '€12,000', avatar: 'MG' },
+  { name: 'Aayush S.', country: '🇳🇵 Nepal', treatment: 'Dental Implants', quote: 'I compared Kathmandu prices with treatment abroad and saved over Rs. 1.8 lakh. The transparent journey made me feel confident from consultation to final fitting.', rating: 5, savings: 'Rs. 1,80,000', avatar: 'AS' },
+  { name: 'Sarah J.', country: '🇺🇸 United States', treatment: 'Full Mouth Rehabilitation', quote: 'The Gemini-powered AI analysis was incredibly detailed. I saved over Rs. 35 lakh compared to US prices, and the trust dashboard gave me confidence throughout.', rating: 5, savings: 'Rs. 35 lakh', avatar: 'SJ' },
+  { name: 'James W.', country: '🇬🇧 United Kingdom', treatment: 'Dental Implants', quote: 'From the initial AI smile scan to the final fitting, every step was transparent. The 3D visualization and NepSmile team made the whole trip easy.', rating: 5, savings: 'Rs. 4.9 lakh', avatar: 'JW' },
 ];
 
 const container = {
@@ -29,8 +29,8 @@ export default function Testimonials() {
         <ScrollReveal>
           <div className="text-center mb-16">
             <span className="section-label">Patient Stories</span>
-            <h2 className="section-title">Trusted by International Patients</h2>
-            <p className="section-subtitle mx-auto mt-4">Real stories from patients who transformed their smiles with Global Smile.</p>
+            <h2 className="section-title">Trusted by Patients in Nepal & Abroad</h2>
+            <p className="section-subtitle mx-auto mt-4">Real stories from patients who transformed their smiles with NepSmile.</p>
           </div>
         </ScrollReveal>
 

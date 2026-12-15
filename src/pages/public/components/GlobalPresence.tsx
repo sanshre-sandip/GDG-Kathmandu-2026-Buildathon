@@ -4,8 +4,8 @@ import { GlobeLock, UsersRound, TrendingDown, Award } from 'lucide-react';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 
 const globalStats = [
-  { icon: GlobeLock, value: '28+', label: 'Countries Served' },
-  { icon: UsersRound, value: '1,200+', label: 'International Patients' },
+  { icon: GlobeLock, value: '10+', label: 'Countries Served' },
+  { icon: UsersRound, value: '1,200+', label: 'Patients Treated' },
   { icon: TrendingDown, value: '68%', label: 'Average Savings' },
   { icon: Award, value: '97%', label: 'Patient Satisfaction' },
 ];
@@ -13,7 +13,7 @@ const globalStats = [
 const countries = [
   { name: '🇺🇸 USA', x: '20%', y: '35%' }, { name: '🇬🇧 UK', x: '45%', y: '25%' },
   { name: '🇩🇪 Germany', x: '50%', y: '28%' }, { name: '🇦🇪 UAE', x: '58%', y: '42%' },
-  { name: '🇮🇳 India', x: '65%', y: '42%' }, { name: '🇦🇺 Australia', x: '82%', y: '70%' },
+  { name: '🇮🇳 India', x: '63%', y: '44%' }, { name: '🇦🇺 Australia', x: '82%', y: '70%' },
   { name: '🇨🇦 Canada', x: '22%', y: '25%' }, { name: '🇯🇵 Japan', x: '82%', y: '35%' },
 ];
 
@@ -29,7 +29,7 @@ export default function GlobalPresence() {
           <div className="text-center mb-16">
             <span className="text-xs font-heading font-semibold uppercase tracking-[0.2em] text-secondary-400 mb-4 block">Global Reach</span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white mb-4">Patients from Around the World</h2>
-            <p className="text-lg text-gray-400 max-w-2xl mx-auto">Vijayawada is becoming a global destination for advanced prosthodontic care.</p>
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">Kathmandu is emerging as a destination for advanced, affordable prosthodontic care.</p>
           </div>
         </ScrollReveal>
 
@@ -64,19 +64,19 @@ export default function GlobalPresence() {
             </motion.div>
           ))}
 
-          {/* Vijayawada marker */}
+          {/* Kathmandu marker */}
           <motion.div
             initial={{ opacity: 0, scale: 0 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ delay: 1, type: 'spring', stiffness: 150 }}
-            className="absolute" style={{ left: '65%', top: '42%' }}
+            className="absolute" style={{ left: '68%', top: '38%' }}
           >
             <motion.div
               animate={{ boxShadow: ['0 0 0 0px rgba(5,150,105,0.4)', '0 0 0 12px rgba(5,150,105,0)', '0 0 0 0px rgba(5,150,105,0.4)'] }}
               transition={{ duration: 2, repeat: Infinity }}
               className="w-5 h-5 rounded-full bg-accent-500 border-2 border-white"
             />
-            <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-bold text-accent-400 whitespace-nowrap">📍 Vijayawada HQ</span>
+            <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-bold text-accent-400 whitespace-nowrap">📍 Kathmandu HQ</span>
           </motion.div>
         </motion.div>
 

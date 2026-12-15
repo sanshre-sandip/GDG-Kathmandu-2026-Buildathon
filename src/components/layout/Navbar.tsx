@@ -85,7 +85,7 @@ export default function Navbar() {
               <Sparkles className="w-5 h-5 text-white" />
             </motion.div>
             <span className="font-heading font-bold text-xl text-healthcare-text-primary dark:text-dark-text-primary">
-              Global<span className="gradient-text">Smile</span>
+              Nep<span className="gradient-text">Smile</span>
             </span>
           </Link>
 

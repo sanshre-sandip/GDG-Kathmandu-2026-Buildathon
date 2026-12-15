@@ -4,7 +4,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { Globe, Plane, Hotel, TrendingDown } from 'lucide-react';
 
 const treatments = ['Dental Implants','Full Mouth Rehabilitation','Porcelain Veneers','Crowns & Bridges','Teeth Whitening','Root Canal','All-on-4 Implants'];
-const countries = ['United States','United Kingdom','Australia','Canada','Germany','UAE'];
+const countries = ['India','United Arab Emirates','Australia','United Kingdom','United States','Canada','Germany','Japan'];
 const barColors = ['#ef4444','#f59e0b','#3b82f6','#059669'];
 
 export default function TourismCalculator() {
@@ -23,8 +23,8 @@ export default function TourismCalculator() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-heading font-bold text-healthcare-text-primary dark:text-dark-text-primary">Dental Tourism Calculator</h2>
-        <p className="text-sm text-healthcare-text-muted dark:text-dark-text-muted mt-1">Compare treatment costs across the world</p>
+        <h2 className="text-2xl font-heading font-bold text-healthcare-text-primary dark:text-dark-text-primary">Nepal Dental Tourism Calculator</h2>
+        <p className="text-sm text-healthcare-text-muted dark:text-dark-text-muted mt-1">Compare Kathmandu treatment costs with major dental destinations</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -49,9 +49,9 @@ export default function TourismCalculator() {
 
           {data?.travelBreakdown && (
             <div className="pt-4 border-t border-healthcare-border dark:border-dark-border space-y-2">
-              <div className="flex items-center justify-between text-sm"><span className="flex items-center gap-2 text-healthcare-text-muted dark:text-dark-text-muted"><Plane className="w-4 h-4" /> Flight</span><span className="font-medium text-healthcare-text-primary dark:text-dark-text-primary">${data.travelBreakdown.flight}</span></div>
-              <div className="flex items-center justify-between text-sm"><span className="flex items-center gap-2 text-healthcare-text-muted dark:text-dark-text-muted"><Hotel className="w-4 h-4" /> Accommodation</span><span className="font-medium text-healthcare-text-primary dark:text-dark-text-primary">${data.travelBreakdown.accommodation}</span></div>
-              <div className="flex items-center justify-between text-sm font-semibold"><span className="flex items-center gap-2 text-healthcare-text-primary dark:text-dark-text-primary"><Globe className="w-4 h-4" /> Travel Total</span><span className="text-primary-500">${data.travelBreakdown.total}</span></div>
+              <div className="flex items-center justify-between text-sm"><span className="flex items-center gap-2 text-healthcare-text-muted dark:text-dark-text-muted"><Plane className="w-4 h-4" /> Flight</span><span className="font-medium text-healthcare-text-primary dark:text-dark-text-primary">Rs. {Number(data.travelBreakdown.flight).toLocaleString('en-IN')}</span></div>
+              <div className="flex items-center justify-between text-sm"><span className="flex items-center gap-2 text-healthcare-text-muted dark:text-dark-text-muted"><Hotel className="w-4 h-4" /> Accommodation</span><span className="font-medium text-healthcare-text-primary dark:text-dark-text-primary">Rs. {Number(data.travelBreakdown.accommodation).toLocaleString('en-IN')}</span></div>
+              <div className="flex items-center justify-between text-sm font-semibold"><span className="flex items-center gap-2 text-healthcare-text-primary dark:text-dark-text-primary"><Globe className="w-4 h-4" /> Travel Total</span><span className="text-primary-500">Rs. {Number(data.travelBreakdown.total).toLocaleString('en-IN')}</span></div>
             </div>
           )}
         </div>
@@ -65,8 +65,8 @@ export default function TourismCalculator() {
                 <BarChart data={data.comparison} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(8,145,178,0.1)" />
                   <XAxis dataKey="city" tick={{ fontSize: 12 }} />
-                  <YAxis tick={{ fontSize: 12 }} tickFormatter={v => `$${(v/1000).toFixed(0)}k`} />
-                  <Tooltip formatter={(v: any) => [`$${Number(v).toLocaleString()}`, 'Total Cost']} />
+                  <YAxis tick={{ fontSize: 12 }} tickFormatter={v => `Rs.${(v/1000).toFixed(0)}k`} />
+                  <Tooltip formatter={(v: any) => [`Rs. ${Number(v).toLocaleString('en-IN')}`, 'Total Cost (NPR)']} />
                   <Bar dataKey="totalCost" radius={[8, 8, 0, 0]}>
                     {data.comparison.map((_: any, i: number) => <Cell key={i} fill={barColors[i % barColors.length]} />)}
                   </Bar>
@@ -81,7 +81,7 @@ export default function TourismCalculator() {
                 </div>
                 <div>
                   <p className="text-2xl font-heading font-bold text-accent-600 dark:text-accent-400">Save up to {maxSavings}%</p>
-                  <p className="text-sm text-healthcare-text-secondary dark:text-dark-text-secondary">with Vijayawada (including travel & accommodation)</p>
+                  <p className="text-sm text-healthcare-text-secondary dark:text-dark-text-secondary">with Kathmandu (including travel & accommodation)</p>
                 </div>
               </motion.div>
             </>

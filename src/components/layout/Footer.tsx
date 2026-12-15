@@ -17,12 +17,12 @@ const footerLinks = {
   Legal: [
     { label: 'Privacy Policy', href: '#' },
     { label: 'Terms of Service', href: '#' },
-    { label: 'HIPAA Compliance', href: '#' },
+    { label: 'Patient Data Privacy', href: '#' },
     { label: 'Cookie Policy', href: '#' },
   ],
 };
 
-const certBadges = ['ISO 9001:2015', 'NABH', 'ADA Recognized', 'HIPAA Compliant'];
+const certBadges = ['ISO 9001:2015', 'Nepal Dental Council', 'ADA Recognized', 'Data Privacy Compliant'];
 
 export default function Footer() {
   return (
@@ -39,17 +39,17 @@ export default function Footer() {
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <span className="font-heading font-bold text-xl text-white">
-                Global<span className="text-secondary-400">Smile</span>
+                Nep<span className="text-secondary-400">Smile</span>
               </span>
             </div>
             <p className="text-sm text-gray-400 mb-6 max-w-sm leading-relaxed">
-              Advanced prosthodontic care without borders. AI-powered smile visualization,
+              Advanced prosthodontic care without borders — made in Nepal. AI-powered smile visualization,
               transparent treatment journeys, and global dental tourism coordination.
             </p>
             <div className="space-y-2 text-sm">
-              <div className="flex items-center gap-2 text-gray-400"><MapPin className="w-4 h-4 text-primary-500" /> Vijayawada, Andhra Pradesh, India</div>
-              <div className="flex items-center gap-2 text-gray-400"><Phone className="w-4 h-4 text-primary-500" /> +91 866-XXX-XXXX</div>
-              <div className="flex items-center gap-2 text-gray-400"><Mail className="w-4 h-4 text-primary-500" /> hello@globalsmile.health</div>
+              <div className="flex items-center gap-2 text-gray-400"><MapPin className="w-4 h-4 text-primary-500" /> Kathmandu, Nepal</div>
+              <div className="flex items-center gap-2 text-gray-400"><Phone className="w-4 h-4 text-primary-500" /> +977 1-XXX-XXXX</div>
+              <div className="flex items-center gap-2 text-gray-400"><Mail className="w-4 h-4 text-primary-500" /> hello@nepsmile.health</div>
             </div>
           </div>
 
@@ -84,7 +84,7 @@ export default function Footer() {
 
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-xs text-gray-500">
-              © {new Date().getFullYear()} Global Smile Health. All rights reserved.
+              © {new Date().getFullYear()} NepSmile Health. All rights reserved.
             </p>
             <div className="flex items-center gap-4">
               <Link to="/login" className="text-xs text-gray-500 hover:text-secondary-400 transition-colors cursor-pointer">Doctor Portal</Link>

@@ -212,7 +212,7 @@ if (require.main === module) {
   startReminderCron();
 
   const server = app.listen(PORT, () => {
-    console.log(`\n  🦷 Global Smile API Server`);
+    console.log(`\n  🦷 NepSmile API Server`);
     console.log(`  ─────────────────────────`);
     console.log(`  → Local:   http://localhost:${PORT}`);
     console.log(`  → API:     http://localhost:${PORT}/api`);

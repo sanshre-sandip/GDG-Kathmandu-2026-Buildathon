@@ -253,7 +253,7 @@ CREATE TABLE "TreatmentCost" (
     "treatment" TEXT NOT NULL,
     "city" TEXT NOT NULL,
     "cost" DOUBLE PRECISION NOT NULL,
-    "currency" TEXT NOT NULL DEFAULT 'USD',
+    "currency" TEXT NOT NULL DEFAULT 'NPR',
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "TreatmentCost_pkey" PRIMARY KEY ("id")
@@ -265,7 +265,7 @@ CREATE TABLE "TravelCost" (
     "fromCountry" TEXT NOT NULL,
     "flightCost" DOUBLE PRECISION NOT NULL,
     "accommodationPerDay" DOUBLE PRECISION NOT NULL,
-    "currency" TEXT NOT NULL DEFAULT 'USD',
+    "currency" TEXT NOT NULL DEFAULT 'NPR',
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "TravelCost_pkey" PRIMARY KEY ("id")

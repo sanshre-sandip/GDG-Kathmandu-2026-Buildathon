@@ -2,14 +2,14 @@ require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') }
 const { sendMessage } = require('./services/notification.service.cjs');
 
 async function testTwilio() {
-  // Format the number (assuming India +91, modify if different)
-  const targetNumber = '+917207310427';
+  // Format the number (assuming Nepal +977, modify if different)
+  const targetNumber = '+9779800000000';
   
-  const smsTemplate = `Global Smile Clinic: 
+  const smsTemplate = `NepSmile Clinic: 
 Hello! This is a test SMS reminder for your upcoming appointment. 
 Please reply YES to confirm.`;
 
-  const whatsappTemplate = `🦷 *Global Smile Clinic* 🦷
+  const whatsappTemplate = `🦷 *NepSmile Clinic* 🦷
 Hello! This is a test WhatsApp reminder for your treatment plan.
 
 *Medication*: Amoxicillin 500mg

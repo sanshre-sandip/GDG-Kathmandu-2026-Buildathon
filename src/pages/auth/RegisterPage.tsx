@@ -35,7 +35,7 @@ export default function RegisterPage() {
           <div className="text-center mb-8">
             <Link to="/" className="inline-flex items-center gap-2 mb-6 cursor-pointer">
               <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow"><Sparkles className="w-6 h-6 text-white" /></div>
-              <span className="font-heading font-bold text-2xl text-healthcare-text-primary dark:text-dark-text-primary">Global<span className="gradient-text">Smile</span></span>
+              <span className="font-heading font-bold text-2xl text-healthcare-text-primary dark:text-dark-text-primary">Nep<span className="gradient-text">Smile</span></span>
             </Link>
             <h1 className="text-2xl font-heading font-bold text-healthcare-text-primary dark:text-dark-text-primary">Create Account</h1>
             <p className="text-sm text-healthcare-text-muted dark:text-dark-text-muted mt-1">Start your smile transformation journey</p>
@@ -67,7 +67,7 @@ export default function RegisterPage() {
             <div>
               <label htmlFor="country" className="block text-sm font-medium text-healthcare-text-primary dark:text-dark-text-primary mb-1.5">Country</label>
               <div className="relative"><Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-              <input id="country" value={form.country} onChange={e => update('country', e.target.value)} className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-healthcare-border dark:border-dark-border bg-white dark:bg-dark-surface text-sm outline-none focus:ring-2 focus:ring-primary-400 text-healthcare-text-primary dark:text-dark-text-primary" placeholder="United States" /></div>
+              <input id="country" value={form.country} onChange={e => update('country', e.target.value)} className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-healthcare-border dark:border-dark-border bg-white dark:bg-dark-surface text-sm outline-none focus:ring-2 focus:ring-primary-400 text-healthcare-text-primary dark:text-dark-text-primary" placeholder="Nepal" /></div>
             </div>
             <button type="submit" disabled={loading} className="btn-primary w-full !mt-6">
               {loading ? 'Creating...' : 'Create Account'} <ArrowRight className="w-4 h-4" />

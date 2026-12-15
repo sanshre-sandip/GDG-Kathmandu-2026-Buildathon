@@ -2,8 +2,8 @@ import { Calendar, Clock, MapPin, User } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const appts = [
-  { id: '1', type: 'Follow-up Consultation', date: 'June 1, 2026', time: '10:00 AM', doctor: 'Dr. Priya Sharma', status: 'scheduled', location: 'Global Smile Clinic, Vijayawada' },
-  { id: '2', type: 'Prosthetic Fitting', date: 'June 15, 2026', time: '2:00 PM', doctor: 'Dr. Ravi Kumar', status: 'scheduled', location: 'Global Smile Clinic, Vijayawada' },
+  { id: '1', type: 'Follow-up Consultation', date: 'June 1, 2026', time: '10:00 AM', doctor: 'Dr. Anisha Shrestha', status: 'scheduled', location: 'NepSmile Clinic, Kathmandu' },
+  { id: '2', type: 'Prosthetic Fitting', date: 'June 15, 2026', time: '2:00 PM', doctor: 'Dr. Bibek Adhikari', status: 'scheduled', location: 'NepSmile Clinic, Kathmandu' },
 ];
 
 const statusStyles: Record<string, string> = { scheduled: 'bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400', completed: 'bg-accent-50 text-accent-600', pending: 'bg-amber-50 text-amber-600' };

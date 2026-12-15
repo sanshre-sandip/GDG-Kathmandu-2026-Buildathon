@@ -29,7 +29,7 @@ export default function CTASection() {
               Ready to Transform Your Smile?
             </h2>
             <p className="text-lg text-healthcare-text-secondary dark:text-dark-text-secondary max-w-xl mx-auto mb-8">
-              Join 1,200+ international patients who chose world-class prosthodontic care at a fraction of western costs.
+              Join patients from Nepal and around the world who chose world-class prosthodontic care at a fraction of Western costs.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <motion.div whileHover={{ scale: 1.05, y: -3 }} whileTap={{ scale: 0.97 }}>

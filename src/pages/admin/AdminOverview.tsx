@@ -7,10 +7,10 @@ const kpiCards = [
   { label: 'Total Leads', value: '1,247', change: '+12.5%', icon: TrendingUp, color: 'text-primary-500', bg: 'bg-primary-50 dark:bg-primary-500/10' },
   { label: 'Active Patients', value: '342', change: '+8.2%', icon: Users, color: 'text-secondary-500', bg: 'bg-secondary-50 dark:bg-secondary-500/10' },
   { label: 'International', value: '156', change: '+15.3%', icon: Globe, color: 'text-accent-500', bg: 'bg-accent-50 dark:bg-accent-500/10' },
-  { label: 'Revenue Est.', value: '$2.84M', change: '+22.1%', icon: DollarSign, color: 'text-amber-500', bg: 'bg-amber-50 dark:bg-amber-500/10' },
+  { label: 'Revenue Est.', value: 'Rs. 38.4Cr', change: '+22.1%', icon: DollarSign, color: 'text-amber-500', bg: 'bg-amber-50 dark:bg-amber-500/10' },
   { label: 'Referrals', value: '89', change: '+5.6%', icon: GitBranch, color: 'text-purple-500', bg: 'bg-purple-50 dark:bg-purple-500/10' },
   { label: 'Conversion', value: '27.4%', change: '+3.1%', icon: Target, color: 'text-primary-500', bg: 'bg-primary-50 dark:bg-primary-500/10' },
-  { label: 'Avg. Value', value: '$8,300', change: '+7.4%', icon: BarChart3, color: 'text-secondary-500', bg: 'bg-secondary-50 dark:bg-secondary-500/10' },
+  { label: 'Avg. Value', value: 'Rs. 11.2L', change: '+7.4%', icon: BarChart3, color: 'text-secondary-500', bg: 'bg-secondary-50 dark:bg-secondary-500/10' },
   { label: 'Satisfaction', value: '97.2%', change: '+0.8%', icon: Heart, color: 'text-red-500', bg: 'bg-red-50 dark:bg-red-500/10' },
 ];
 

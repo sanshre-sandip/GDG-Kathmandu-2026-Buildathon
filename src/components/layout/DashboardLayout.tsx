@@ -63,7 +63,7 @@ export default function DashboardLayout({ role }: DashboardLayoutProps) {
           <div className="w-9 h-9 rounded-xl bg-gradient-primary flex items-center justify-center shrink-0 shadow-glow">
             <Sparkles className="w-5 h-5 text-white" />
           </div>
-          {!collapsed && <span className="ml-3 font-heading font-bold text-lg text-healthcare-text-primary dark:text-dark-text-primary">Global<span className="gradient-text">Smile</span></span>}
+          {!collapsed && <span className="ml-3 font-heading font-bold text-lg text-healthcare-text-primary dark:text-dark-text-primary">Nep<span className="gradient-text">Smile</span></span>}
         </div>
 
         {/* Nav items */}
@@ -107,7 +107,7 @@ export default function DashboardLayout({ role }: DashboardLayoutProps) {
               className="fixed top-0 left-0 h-full w-[280px] bg-white dark:bg-dark-card border-r border-healthcare-border dark:border-dark-border z-50 lg:hidden flex flex-col">
               <div className="h-16 flex items-center px-4 border-b border-healthcare-border dark:border-dark-border">
                 <div className="w-9 h-9 rounded-xl bg-gradient-primary flex items-center justify-center"><Sparkles className="w-5 h-5 text-white" /></div>
-                <span className="ml-3 font-heading font-bold text-lg text-healthcare-text-primary dark:text-dark-text-primary">Global<span className="gradient-text">Smile</span></span>
+                <span className="ml-3 font-heading font-bold text-lg text-healthcare-text-primary dark:text-dark-text-primary">Nep<span className="gradient-text">Smile</span></span>
               </div>
               <nav className="flex-1 py-4 px-2 space-y-1">
                 {items.map((item) => (

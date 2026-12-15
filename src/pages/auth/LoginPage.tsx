@@ -37,10 +37,10 @@ export default function LoginPage() {
   };
 
   const demoAccounts = [
-    { role: 'Patient', email: 'patient@globalsmile.com' },
-    { role: 'Admin', email: 'admin@globalsmile.com' },
-    { role: 'Dentist', email: 'dentist@globalsmile.com' },
-    { role: 'Specialist', email: 'specialist@globalsmile.com' },
+    { role: 'Patient', email: 'patient@nepsmile.com' },
+    { role: 'Admin', email: 'admin@nepsmile.com' },
+    { role: 'Dentist', email: 'dentist@nepsmile.com' },
+    { role: 'Specialist', email: 'specialist@nepsmile.com' },
   ];
 
   return (
@@ -53,7 +53,7 @@ export default function LoginPage() {
               <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow">
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
-              <span className="font-heading font-bold text-2xl text-healthcare-text-primary dark:text-dark-text-primary">Global<span className="gradient-text">Smile</span></span>
+              <span className="font-heading font-bold text-2xl text-healthcare-text-primary dark:text-dark-text-primary">Nep<span className="gradient-text">Smile</span></span>
             </Link>
             <h1 className="text-2xl font-heading font-bold text-healthcare-text-primary dark:text-dark-text-primary">Welcome Back</h1>
             <p className="text-sm text-healthcare-text-muted dark:text-dark-text-muted mt-1">Sign in to access your dashboard</p>

@@ -24,11 +24,11 @@ router.get('/analytics', async (req, res) => {
       overview: {
         totalLeads: totalLeads || 1247,
         activePatients: totalPatients || 342,
-        internationalPatients: patientsByCountry.filter(p => p.country !== 'India').length || 156,
-        revenueEstimate: 2840000,
+        internationalPatients: patientsByCountry.filter(p => p.country !== 'Nepal').length || 156,
+        revenueEstimate: 384000000,
         referralCount: totalReferrals || 89,
         conversionRate: 27.4,
-        avgTreatmentValue: 8300,
+        avgTreatmentValue: 1120000,
         patientSatisfaction: 97.2,
       },
       monthlyLeads: [
@@ -42,18 +42,18 @@ router.get('/analytics', async (req, res) => {
       patientsByCountry: patientsByCountry.length > 0
         ? patientsByCountry.map(p => ({ country: p.country, count: p._count, percentage: Math.round((p._count / totalPatients) * 100) }))
         : [
-            { country: 'United States', count: 48, percentage: 30.8 },
-            { country: 'United Kingdom', count: 32, percentage: 20.5 },
-            { country: 'Australia', count: 24, percentage: 15.4 },
-            { country: 'Canada', count: 18, percentage: 11.5 },
-            { country: 'Germany', count: 14, percentage: 9.0 },
-            { country: 'UAE', count: 12, percentage: 7.7 },
+            { country: 'Nepal', count: 180, percentage: 52.6 },
+            { country: 'India', count: 46, percentage: 13.5 },
+            { country: 'Australia', count: 34, percentage: 9.9 },
+            { country: 'United Kingdom', count: 28, percentage: 8.2 },
+            { country: 'United States', count: 21, percentage: 6.1 },
+            { country: 'United Arab Emirates', count: 18, percentage: 5.3 },
           ],
       treatmentDistribution: [
-        { type: 'Dental Implants', count: 86, revenue: 1290000 },
-        { type: 'Full Mouth Rehab', count: 42, revenue: 840000 },
-        { type: 'Porcelain Veneers', count: 64, revenue: 384000 },
-        { type: 'Crowns & Bridges', count: 78, revenue: 234000 },
+        { type: 'Dental Implants', count: 86, revenue: 6880000 },
+        { type: 'Full Mouth Rehab', count: 42, revenue: 33600000 },
+        { type: 'Porcelain Veneers', count: 64, revenue: 2240000 },
+        { type: 'Crowns & Bridges', count: 78, revenue: 3510000 },
       ],
     });
   } catch (error) {

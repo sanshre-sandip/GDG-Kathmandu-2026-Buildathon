@@ -37,7 +37,7 @@ export default function HeroSection() {
               <motion.div animate={{ rotate: [0, 15, -15, 0] }} transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}>
                 <Sparkles className="w-4 h-4" />
               </motion.div>
-              AI-Powered Dental Excellence
+              AI-Powered Dental Excellence in Nepal
             </motion.div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-healthcare-text-primary dark:text-dark-text-primary leading-[1.1] mb-6">
@@ -47,8 +47,8 @@ export default function HeroSection() {
             </h1>
 
             <p className="text-lg text-healthcare-text-secondary dark:text-dark-text-secondary leading-relaxed mb-8 max-w-lg">
-              AI-powered smile visualization, transparent treatment journeys, and global dental tourism
-              coordination — all from Vijayawada to the world.
+              AI-powered smile visualization, transparent treatment journeys, and dental tourism
+              coordination — from Kathmandu, Nepal to the world.
             </p>
 
             <motion.div
@@ -83,10 +83,10 @@ export default function HeroSection() {
               className="flex flex-wrap items-center gap-4 text-sm text-healthcare-text-muted dark:text-dark-text-muted"
             >
               <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-50/50 dark:bg-accent-500/5 cursor-default">
-                <ShieldCheck className="w-4 h-4 text-accent-500" /> HIPAA Compliant
+                <ShieldCheck className="w-4 h-4 text-accent-500" /> Patient Data Protected
               </motion.div>
               <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-50/50 dark:bg-primary-500/5 cursor-default">
-                <Globe className="w-4 h-4 text-primary-500" /> 28+ Countries
+                <Globe className="w-4 h-4 text-primary-500" /> Nepal & 28+ Countries
               </motion.div>
               <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50/50 dark:bg-amber-500/5 cursor-default">
                 <Star className="w-4 h-4 text-amber-500 fill-amber-400" /> 4.9/5 Rating
@@ -112,7 +112,7 @@ export default function HeroSection() {
                 <div className="w-3 h-3 rounded-full bg-yellow-400" />
                 <div className="w-3 h-3 rounded-full bg-green-400" />
                 <span className="ml-2 text-xs text-healthcare-text-muted dark:text-dark-text-muted font-mono flex items-center gap-1.5">
-                  <Stethoscope className="w-3.5 h-3.5 text-primary-400" /> AI Smile Analysis
+                  <Stethoscope className="w-3.5 h-3.5 text-primary-400" /> Gemini AI Smile Analysis
                 </span>
               </div>
               <div className="bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-dark-surface dark:to-dark-bg rounded-2xl p-6 mb-4">
@@ -170,7 +170,7 @@ export default function HeroSection() {
             >
               <p className="text-xs text-healthcare-text-muted dark:text-dark-text-muted mb-1">💰 Potential Savings</p>
               <p className="text-2xl font-bold text-accent-500">Up to 68%</p>
-              <p className="text-xs text-healthcare-text-secondary dark:text-dark-text-secondary">vs. US treatment costs</p>
+              <p className="text-xs text-healthcare-text-secondary dark:text-dark-text-secondary">vs. Western treatment costs</p>
             </motion.div>
 
             {/* Floating trust badge */}
